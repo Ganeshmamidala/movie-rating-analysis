@@ -3,18 +3,44 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Movie Recommendation System</title>
+  <title>Movie Analysis Dashboard</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Custom CSS -->
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
-  <div class="container">
-    <h1>Movie Recommendation System</h1>
-    <input type="text" id="movieInput" placeholder="Enter a movie name">
-    <button onclick="searchMovie()">Search</button>
+<body class="bg-gray-100 text-gray-900">
+  <div class="max-w-4xl mx-auto p-6">
+    <h1 class="text-4xl font-bold text-center mb-6">Movie Analysis Dashboard</h1>
 
-    <div id="movieDetails"></div>
-    <h2>Recommended Movies</h2>
-    <div id="recommendations"></div>
+    <!-- Search Section -->
+    <div class="flex justify-center mb-6">
+      <input id="movieInput" type="text" placeholder="Enter a movie name"
+        class="w-2/3 p-3 border rounded-l-lg focus:outline-none">
+      <button onclick="searchMovie()" class="bg-blue-600 text-white px-4 rounded-r-lg">Search</button>
+    </div>
+
+    <!-- Movie Details -->
+    <div id="movieDetails" class="bg-white shadow-lg rounded-lg p-6 hidden">
+      <div class="flex gap-6">
+        <img id="moviePoster" src="" alt="Poster" class="w-40 rounded-lg">
+        <div>
+          <h2 id="movieTitle" class="text-2xl font-bold mb-2"></h2>
+          <p id="movieYear" class="text-gray-600"></p>
+          <p><strong>Genre:</strong> <span id="movieGenre"></span></p>
+          <p><strong>Runtime:</strong> <span id="movieRuntime"></span></p>
+          <p><strong>IMDB Rating:</strong> <span id="movieRating"></span></p>
+          <p><strong>Box Office:</strong> <span id="movieBoxOffice"></span></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chart Section -->
+    <div class="mt-8 bg-white shadow-lg rounded-lg p-6 hidden" id="chartContainer">
+      <canvas id="analysisChart"></canvas>
+    </div>
   </div>
 
   <script src="script.js"></script>
