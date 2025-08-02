@@ -25,3 +25,20 @@ h1 {
 canvas {
   margin-top: 20px;
 }
+
+input, button {
+  padding: 10px;
+  margin: 10px;
+  font-size: 16px;
+}
+
+#recommendations {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.movie-card {
+  text-align: center;
+}
+

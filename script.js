@@ -1,38 +1,52 @@
-const ctx = document.getElementById('movieChart').getContext('2d');
+const apiKey = '50dd20a7'; // Your OMDb API key
 
-async function fetchMovies() {
-    const apiKey = '50dd20a7'; // Your OMDb API key
-    const movies = ['Inception', 'Titanic', 'Avatar', 'The Dark Knight', 'Interstellar'];
-    const ratings = [];
-
-    for (let movie of movies) {
-        const response = await fetch(`https://www.omdbapi.com/?t=${movie}&apikey=${apiKey}`);
-        const data = await response.json();
-        ratings.push(parseFloat(data.imdbRating));
+async function searchMovie() {
+    const movieName = document.getElementById('movieInput').value;
+    if (!movieName) {
+        alert("Please enter a movie name");
+        return;
     }
 
-    new Chart(ctx, {
-        type: 'bar',
-        data: {
-            labels: movies,
-            datasets: [{
-                label: 'IMDB Rating',
-                data: ratings,
-                backgroundColor: 'rgba(54, 162, 235, 0.7)',
-                borderColor: 'rgba(54, 162, 235, 1)',
-                borderWidth: 1
-            }]
-        },
-        options: {
-            responsive: true,
-            scales: {
-                y: {
-                    beginAtZero: true,
-                    max: 10
-                }
-            }
-        }
-    });
+    const response = await fetch(`https://www.omdbapi.com/?t=${movieName}&apikey=${apiKey}`);
+    const data = await response.json();
+
+    if (data.Response === "False") {
+        document.getElementById('movieDetails').innerHTML = `<p>Movie not found</p>`;
+        return;
+    }
+
+    // Show main movie details
+    document.getElementById('movieDetails').innerHTML = `
+        <h3>${data.Title} (${data.Year})</h3>
+        <p><strong>IMDB Rating:</strong> ${data.imdbRating}</p>
+        <p><strong>Genre:</strong> ${data.Genre}</p>
+        <img src="${data.Poster}" alt="${data.Title}" width="150">
+    `;
+
+    // Recommend similar movies based on first genre
+    const genre = data.Genre.split(",")[0].trim();
+    recommendMovies(genre);
 }
 
-fetchMovies();
+async function recommendMovies(genre) {
+    const response = await fetch(`https://www.omdbapi.com/?s=${genre}&apikey=${apiKey}`);
+    const data = await response.json();
+
+    if (data.Response === "False") {
+        document.getElementById('recommendations').innerHTML = `<p>No recommendations found</p>`;
+        return;
+    }
+
+    // Show top 5 recommended movies
+    const movies = data.Search.slice(0, 5);
+    let output = '';
+    movies.forEach(movie => {
+        output += `
+            <div class="movie-card">
+                <img src="${movie.Poster}" alt="${movie.Title}" width="100">
+                <p>${movie.Title}</p>
+            </div>
+        `;
+    });
+    document.getElementById('recommendations').innerHTML = output;
+}
